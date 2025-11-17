@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>{% if tweet %}Edit Tweet{% else %}Create Tweet{% endif %}</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <textarea name="text" rows="3">{% if tweet %}{{ tweet.text }}{% endif %}</textarea>
+    <br><br>
+    <button type="submit">Save</button>
+</form>
+{% endblock %}

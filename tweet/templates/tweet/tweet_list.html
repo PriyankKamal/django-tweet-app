@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>My Tweets</h2>
+
+<a href="/tweet/create/">+ Create New Tweet</a>
+<hr>
+
+{% for t in tweets %}
+    <p>{{ t.text }}</p>
+    <a href="/tweet/{{ t.id }}/update/">Edit</a> |
+    <a href="/tweet/{{ t.id }}/delete/">Delete</a>
+    <hr>
+{% empty %}
+<p>No tweets yet.</p>
+{% endfor %}
+{% endblock %}
